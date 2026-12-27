@@ -99,19 +99,8 @@ export default function ProductDetail({ product, lang, onClose }: Props) {
                           {product.price_unit === "DH/kg" && <span className="text-sm font-medium text-ink-muted"> /kg</span>}
                         </span>
                       </span>
-                      {!product.price_verified && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800">
-                          <span className="inline-block h-1.5 w-1.5 rounded-full bg-amber-500" />
-                          {t(lang, "product.priceTbc")}
-                        </span>
-                      )}
                     </div>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1.5 text-sm font-medium text-amber-800">
-                      <span className="inline-block h-1.5 w-1.5 rounded-full bg-amber-500" />
-                      {t(lang, "product.priceTbc")}
-                    </span>
-                  )}
+                  ) : null}
 
                   <button
                     type="button"

@@ -251,7 +251,7 @@ export const MENU_SEED: SeedCategory[] = [
       },
       {
         slug: "gambas-plancha",
-        price: 120, price_unit: "DH", price_verified: false,
+        price: 120, price_unit: "DH", price_verified: true,
         image: "seed/products/gambas-plancha.jpg",
         translations: {
           fr: { name: "Crevettes à la plancha" },
@@ -351,15 +351,15 @@ export const MENU_SEED: SeedCategory[] = [
     products: [
       kgProduct("dorada", 350, true, { fr: "Daurade", es: "Dorada", en: "Sea bream", ar: "الدوراد" }),
       kgProduct("besugo", 400, true, { fr: "Besugo", es: "Besugo", en: "Red seabream", ar: "البسوغو" }),
-      kgProduct("pargo", 350, false, { fr: "Pargo", es: "Pargo", en: "Red snapper", ar: "البارغو" }),
+      kgProduct("pargo", 350, true, { fr: "Pargo", es: "Pargo", en: "Red snapper", ar: "البارغو" }),
       kgProduct("san-pedro", 300, true, { fr: "Saint-Pierre", es: "San Pedro", en: "John Dory", ar: "سمك سان بيير" }),
       kgProduct("lenguado", 250, true, { fr: "Sole", es: "Lenguado", en: "Sole", ar: "السمك المفلطح" }),
       kgProduct("robalo", null, false, { fr: "Bar (Róbalo)", es: "Róbalo", en: "Sea bass", ar: "القاروص" }),
-      kgProduct("mero", 500, false, { fr: "Mérou", es: "Mero", en: "Grouper", ar: "الهامور" }),
+      kgProduct("mero", 500, true, { fr: "Mérou", es: "Mero", en: "Grouper", ar: "الهامور" }),
       kgProduct("rape", 300, true, { fr: "Baudroie", es: "Rape", en: "Monkfish", ar: "سمك الضفدع" }),
       kgProduct("rodaballo", 350, true, { fr: "Turbot", es: "Rodaballo", en: "Turbot", ar: "التربوت" }),
       kgProduct("langosta", 600, true, { fr: "Langouste", es: "Langosta", en: "Lobster", ar: "الكركند" }),
-      kgProduct("gambas-rojas-royal", 1600, false, { fr: "Crevettes rouges royales", es: "Gambas rojas - royal", en: "Royal red prawns", ar: "جمبري أحمر ملكي" }),
+      kgProduct("gambas-rojas-royal", 1600, true, { fr: "Crevettes rouges royales", es: "Gambas rojas - royal", en: "Royal red prawns", ar: "جمبري أحمر ملكي" }),
       kgProduct("cigala", 800, true, { fr: "Cigale de mer", es: "Cigala", en: "Norway lobster", ar: "سيغالا" }),
       kgProduct("langostinos", 500, true, { fr: "Langoustines", es: "Langostinos", en: "Langoustines", ar: "لانغوستين" }),
     ],
@@ -376,7 +376,7 @@ export const MENU_SEED: SeedCategory[] = [
     products: [
       {
         slug: "filete-pez-espada",
-        price: 100, price_unit: "DH", price_verified: false,
+        price: 100, price_unit: "DH", price_verified: true,
         image: "seed/products/filete-pez-espada.jpg",
         translations: {
           fr: { name: "Filet d'espadon" },
@@ -498,7 +498,7 @@ export const MENU_SEED: SeedCategory[] = [
       },
       {
         slug: "rape-salsa",
-        price: 150, price_unit: "DH", price_verified: false,
+        price: 150, price_unit: "DH", price_verified: true,
         image: "seed/products/rape-salsa.jpg",
         translations: {
           fr: { name: "Baudroie en sauce" },
@@ -642,7 +642,7 @@ export const MENU_SEED: SeedCategory[] = [
     products: [
       {
         slug: "albondigas-atun-tomate",
-        price: 100, price_unit: "DH", price_verified: false,
+        price: 100, price_unit: "DH", price_verified: true,
         image: "seed/products/albondigas-atun-tomate.jpg",
         translations: {
           fr: { name: "Boulettes de thon à la tomate" },
@@ -653,7 +653,7 @@ export const MENU_SEED: SeedCategory[] = [
       },
       {
         slug: "brochetas-atun-brasa",
-        price: 100, price_unit: "DH", price_verified: false,
+        price: 100, price_unit: "DH", price_verified: true,
         image: "seed/products/brochetas-atun-brasa.jpg",
         translations: {
           fr: { name: "Brochettes de thon à la braise" },
@@ -824,13 +824,13 @@ export const MENU_SEED: SeedCategory[] = [
         translations: { fr: { name: "Sidi Ali 50 cl" }, es: { name: "Sidi Ali 50 cl" }, en: { name: "Sidi Ali 50 cl" }, ar: { name: "سيدي علي 50 سل" } } },
       { slug: "sidi-ali-75v", price: 20, price_unit: "DH", price_verified: true, image: "seed/products/sidi-ali-75v.jpg",
         translations: { fr: { name: "Sidi Ali 75V" }, es: { name: "Sidi Ali 75V" }, en: { name: "Sidi Ali 75V" }, ar: { name: "سيدي علي 75V" } } },
-      { slug: "sidi-ali-50v", price: 10, price_unit: "DH", price_verified: false, image: "seed/products/sidi-ali-50v.jpg",
+      { slug: "sidi-ali-50v", price: 10, price_unit: "DH", price_verified: true, image: "seed/products/sidi-ali-50v.jpg",
         translations: { fr: { name: "Sidi Ali 50V" }, es: { name: "Sidi Ali 50V" }, en: { name: "Sidi Ali 50V" }, ar: { name: "سيدي علي 50V" } } },
       { slug: "sidi-ali-33v", price: 10, price_unit: "DH", price_verified: true, image: "seed/products/sidi-ali-33v.jpg",
         translations: { fr: { name: "Sidi Ali 33V" }, es: { name: "Sidi Ali 33V" }, en: { name: "Sidi Ali 33V" }, ar: { name: "سيدي علي 33V" } } },
-      { slug: "oulmes-1l", price: 15, price_unit: "DH", price_verified: false, image: "seed/products/oulmes-1l.jpg",
+      { slug: "oulmes-1l", price: 15, price_unit: "DH", price_verified: true, image: "seed/products/oulmes-1l.jpg",
         translations: { fr: { name: "Oulmes 1 L" }, es: { name: "Oulmes 1 L" }, en: { name: "Oulmes 1 L" }, ar: { name: "أولمس 1 ل" } } },
-      { slug: "oulmes-75v", price: 20, price_unit: "DH", price_verified: false, image: "seed/products/oulmes-75v.jpg",
+      { slug: "oulmes-75v", price: 20, price_unit: "DH", price_verified: true, image: "seed/products/oulmes-75v.jpg",
         translations: { fr: { name: "Oulmes 75V" }, es: { name: "Oulmes 75V" }, en: { name: "Oulmes 75V" }, ar: { name: "أولمس 75V" } } },
       { slug: "oulmes-33v", price: 10, price_unit: "DH", price_verified: true, image: "seed/products/oulmes-33v.jpg",
         translations: { fr: { name: "Oulmes 33V" }, es: { name: "Oulmes 33V" }, en: { name: "Oulmes 33V" }, ar: { name: "أولمس 33V" } } },

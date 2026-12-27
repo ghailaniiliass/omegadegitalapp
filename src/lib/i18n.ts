@@ -22,7 +22,6 @@ const fr: Dict = {
   // Product
   "product.ingredients": "Ingrédients",
   "product.description": "Description",
-  "product.priceTbc": "Prix à confirmer",
   "product.illustrative": "Photo illustrative",
   "product.perKg": "le kilo",
   "product.backToMenu": "Retour à la carte",
@@ -56,7 +55,6 @@ const es: Dict = {
 
   "product.ingredients": "Ingredientes",
   "product.description": "Descripción",
-  "product.priceTbc": "Precio por confirmar",
   "product.illustrative": "Foto ilustrativa",
   "product.perKg": "el kilo",
   "product.backToMenu": "Volver a la carta",
@@ -88,7 +86,6 @@ const en: Dict = {
 
   "product.ingredients": "Ingredients",
   "product.description": "Description",
-  "product.priceTbc": "Price to be confirmed",
   "product.illustrative": "Illustrative photo",
   "product.perKg": "per kilo",
   "product.backToMenu": "Back to the menu",
@@ -120,7 +117,6 @@ const ar: Dict = {
 
   "product.ingredients": "المكونات",
   "product.description": "الوصف",
-  "product.priceTbc": "السعر في انتظار التأكيد",
   "product.illustrative": "صورة توضيحية",
   "product.perKg": "للكيلوغرام",
   "product.backToMenu": "الرجوع إلى القائمة",
@@ -152,7 +148,7 @@ export function formatPrice(
   lang: Language,
   opts?: { withUnit?: boolean },
 ): string {
-  if (price === null || price === undefined) return t(lang, "product.priceTbc");
+  if (price === null || price === undefined) return "";
   const value = new Intl.NumberFormat(lang === "ar" ? "ar-MA" : lang === "fr" ? "fr-MA" : lang, {
     minimumFractionDigits: price % 1 === 0 ? 0 : 2,
     maximumFractionDigits: 2,
