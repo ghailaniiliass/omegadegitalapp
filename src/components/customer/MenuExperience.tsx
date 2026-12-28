@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { dirFor, t } from "@/lib/i18n";
 import { getCustomerLanguage, setStoredLanguage } from "@/lib/preferences";
@@ -12,6 +12,37 @@ import Logo from "../Logo";
 import ProductCard from "./ProductCard";
 import ProductDetail from "./ProductDetail";
 
+// Layout effects run after the DOM is updated but before the browser paints,
+// so the scroll reset lands before the new category is ever shown (no flash
+// of the previous category's scroll position). Falls back on the server.
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/**
+ * Reset the menu scroll position to the very top, immediately.
+ *
+ * The customer menu scrolls on the window / document element, so that is
+ * the container being reset (with <html>/<body> fallbacks for browsers that
+ * scroll those instead). The <main> content area is reset too, so the
+ * behaviour stays correct if it ever becomes a nested scroll container.
+ * The sticky header holding the category rail sits outside <main> and is
+ * never scrolled here, so category navigation always stays visible.
+ *
+ * `scroll-behavior: smooth` is set globally on <html>; it is temporarily
+ * switched to `auto` so the reset is an instant jump on every browser
+ * (desktop, tablet and mobile) instead of a smooth glide to the top.
+ */
+function scrollMenuToTop(main: HTMLElement | null) {
+  if (main) main.scrollTop = 0;
+  if (typeof window === "undefined") return;
+  const root = document.documentElement;
+  const previousBehaviour = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  root.scrollTop = 0;
+  if (document.body) document.body.scrollTop = 0;
+  root.style.scrollBehavior = previousBehaviour;
+}
+
 export default function MenuExperience() {
   const [lang, setLang] = useState<Language>("fr");
   const [categories, setCategories] = useState<Category[]>([]);
@@ -22,6 +53,8 @@ export default function MenuExperience() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const prevActiveSlugRef = useRef<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -61,6 +94,28 @@ export default function MenuExperience() {
     root.dir = dirFor(lang);
   }, [lang]);
 
+  // Category-change scroll reset: whenever the selected category actually
+  // changes, the new category starts at the top of its product list. This
+  // runs after the new category has rendered (layout effect = before paint)
+  // and only on a real change — scrolling within the same category,
+  // language switches and background menu reloads (which keep the same
+  // slug) never move the scroll position. The first category shown on load
+  // is left alone so the page simply opens where the browser puts it.
+  useIsomorphicLayoutEffect(() => {
+    if (!activeSlug) return;
+    if (prevActiveSlugRef.current === null) {
+      prevActiveSlugRef.current = activeSlug;
+      return;
+    }
+    if (prevActiveSlugRef.current === activeSlug) return;
+    prevActiveSlugRef.current = activeSlug;
+    scrollMenuToTop(mainRef.current);
+    // Repeat on the next frame in case scroll anchoring or the exit/entry
+    // animations adjust the position while the new list is laid out.
+    const raf = window.requestAnimationFrame(() => scrollMenuToTop(mainRef.current));
+    return () => window.cancelAnimationFrame(raf);
+  }, [activeSlug]);
+
   const changeLang = (l: Language) => {
     setLang(l);
     setStoredLanguage("omega3_customer_lang", l);
@@ -72,6 +127,20 @@ export default function MenuExperience() {
   );
 
   const searching = query.trim().length > 0;
+
+  // Switch category (or leave search via a category chip) and jump straight
+  // to the top. Tapping the already-active category while browsing it does
+  // not move the scroll. The layout effect above repeats the reset once the
+  // new category has rendered, guaranteeing the first product is shown
+  // regardless of the previous category's scroll position — on every
+  // device and screen size, since the window scroller is reset directly.
+  const selectCategory = (slug: string) => {
+    const switchingView = slug !== activeSlug || searching;
+    setActiveSlug(slug);
+    setQuery("");
+    if (switchingView) scrollMenuToTop(mainRef.current);
+  };
+
   const searchResults = useMemo(() => {
     if (!searching) return [];
     const q = query.trim().toLowerCase();
@@ -145,10 +214,7 @@ export default function MenuExperience() {
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => {
-                  setActiveSlug(cat.slug);
-                  setQuery("");
-                }}
+                onClick={() => selectCategory(cat.slug)}
                 className={
                   active
                     ? "flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-ivory shadow-card transition-all sm:px-6 lg:text-base"
@@ -166,7 +232,7 @@ export default function MenuExperience() {
       </header>
 
       {/* ── Content ────────────────────────────────────────────────────────── */}
-      <main className="mx-auto w-full max-w-[1440px] 2xl:max-w-[1680px] px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-20 short-land:pt-5">
+      <main ref={mainRef} className="mx-auto w-full max-w-[1440px] 2xl:max-w-[1680px] px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-20 short-land:pt-5">
         {loading ? (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:gap-7 xl:grid-cols-4 2xl:grid-cols-5">
             {Array.from({ length: 8 }).map((_, i) => (
