@@ -40,17 +40,17 @@ export default function ProductCard({ product, lang, onSelect }: Props) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-1.5 p-5">
-        <h3 className="font-display text-lg font-semibold leading-snug text-ink">{name}</h3>
+      <div className="flex flex-1 flex-col gap-1.5 p-5 lg:p-6">
+        <h3 className="font-display text-lg font-semibold leading-snug text-ink lg:text-xl">{name}</h3>
         {ingredients && (
-          <p className="line-clamp-2 text-sm leading-relaxed text-ink-muted">{ingredients}</p>
+          <p className="line-clamp-2 text-sm leading-relaxed text-ink-muted lg:text-[15px]">{ingredients}</p>
         )}
         <div className="mt-auto flex items-end justify-between pt-3">
           {product.price !== null && product.price !== undefined ? (
             <div className="flex flex-col">
-              <span className="text-xl font-bold tracking-tight text-forest">
+              <span className="text-xl font-bold tracking-tight text-forest lg:text-2xl">
                 {formatPrice(product.price, product.price_unit, lang, { withUnit: false })}
-                <span className="ms-1.5 text-sm font-semibold text-sage">
+                <span className="ms-1.5 text-sm font-semibold text-sage lg:text-base">
                   {t(lang, "common.currency")}
                   {isKg && <span className="text-xs font-medium text-ink-muted"> /kg</span>}
                 </span>
@@ -59,7 +59,7 @@ export default function ProductCard({ product, lang, onSelect }: Props) {
           ) : (
             <span />
           )}
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ivory-warm text-forest transition-colors group-hover:bg-forest group-hover:text-ivory">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ivory-warm text-forest transition-colors group-hover:bg-forest group-hover:text-ivory lg:h-11 lg:w-11">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="rtl:-scale-x-100">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>

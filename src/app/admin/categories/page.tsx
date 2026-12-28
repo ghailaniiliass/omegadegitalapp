@@ -146,7 +146,7 @@ export default function AdminCategoriesPage() {
                   disabled={idx === 0}
                   onClick={() => void move(cat, -1)}
                   aria-label={ta(lang, "common.moveUp")}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-ivory-border bg-ivory text-forest transition hover:bg-ivory-warm disabled:opacity-30"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory-border bg-ivory text-forest transition hover:bg-ivory-warm disabled:opacity-30"
                 >
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
                 </button>
@@ -155,7 +155,7 @@ export default function AdminCategoriesPage() {
                   disabled={idx === sorted.length - 1}
                   onClick={() => void move(cat, 1)}
                   aria-label={ta(lang, "common.moveDown")}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-ivory-border bg-ivory text-forest transition hover:bg-ivory-warm disabled:opacity-30"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory-border bg-ivory text-forest transition hover:bg-ivory-warm disabled:opacity-30"
                 >
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14m6-6-6 6-6-6" /></svg>
                 </button>
@@ -164,7 +164,7 @@ export default function AdminCategoriesPage() {
               <button
                 type="button"
                 onClick={() => setEditing(cat)}
-                className="rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-ivory transition hover:bg-forest-deep"
+                className="min-h-11 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-ivory transition hover:bg-forest-deep"
               >
                 {ta(lang, "common.edit")}
               </button>
@@ -325,11 +325,11 @@ function CategoryForm({
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1.5 block text-sm font-semibold text-forest">{ta(lang, "common.slug")}</span>
-              <input value={slug} onChange={(e) => setSlug(e.target.value)} dir="ltr" placeholder={slugify(trans.fr.name) || "ma-categorie"} className="w-full rounded-2xl border border-ivory-border bg-ivory px-4 py-2.5 outline-none focus:border-sage focus:ring-2 focus:ring-sage/30" />
+              <input value={slug} onChange={(e) => setSlug(e.target.value)} dir="ltr" placeholder={slugify(trans.fr.name) || "ma-categorie"} className="w-full min-h-[52px] rounded-2xl border border-ivory-border bg-ivory px-4 py-3 text-base outline-none focus:border-sage focus:ring-2 focus:ring-sage/30" />
             </label>
             <label className="block">
               <span className="mb-1.5 block text-sm font-semibold text-forest">{ta(lang, "common.order")}</span>
-              <input type="number" value={order} onChange={(e) => setOrder(e.target.value)} className="w-full rounded-2xl border border-ivory-border bg-ivory px-4 py-2.5 outline-none focus:border-sage focus:ring-2 focus:ring-sage/30" />
+              <input type="number" value={order} onChange={(e) => setOrder(e.target.value)} className="w-full min-h-[52px] rounded-2xl border border-ivory-border bg-ivory px-4 py-3 text-base outline-none focus:border-sage focus:ring-2 focus:ring-sage/30" />
             </label>
           </div>
 
@@ -350,7 +350,7 @@ function CategoryForm({
                 )}
               </div>
               <div className="flex flex-wrap gap-2">
-                <label className="cursor-pointer rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-ivory transition hover:bg-forest-deep">
+                <label className="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-forest px-5 py-3 text-sm font-semibold text-ivory transition hover:bg-forest-deep">
                   {imagePath || file ? ta(lang, "products.replaceImage") : ta(lang, "products.uploadImage")}
                   <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => pickFile(e.target.files?.[0] ?? null)} />
                 </label>
@@ -382,7 +382,7 @@ function CategoryForm({
                     dir={l === "ar" ? "rtl" : "ltr"}
                     onChange={(e) => setTrans((t) => ({ ...t, [l]: { ...t[l], name: e.target.value } }))}
                     placeholder={ta(lang, "common.name")}
-                    className="w-full rounded-2xl border border-ivory-border bg-white px-4 py-2.5 outline-none focus:border-sage focus:ring-2 focus:ring-sage/30"
+                    className="w-full min-h-[52px] rounded-2xl border border-ivory-border bg-white px-4 py-3 text-base outline-none focus:border-sage focus:ring-2 focus:ring-sage/30"
                   />
                   <textarea
                     value={trans[l].description}
@@ -390,7 +390,7 @@ function CategoryForm({
                     rows={2}
                     onChange={(e) => setTrans((t) => ({ ...t, [l]: { ...t[l], description: e.target.value } }))}
                     placeholder={ta(lang, "products.descriptionPlaceholder")}
-                    className="w-full rounded-2xl border border-ivory-border bg-white px-4 py-2.5 outline-none focus:border-sage focus:ring-2 focus:ring-sage/30"
+                    className="w-full min-h-[52px] rounded-2xl border border-ivory-border bg-white px-4 py-3 text-base outline-none focus:border-sage focus:ring-2 focus:ring-sage/30"
                   />
                 </div>
               </fieldset>

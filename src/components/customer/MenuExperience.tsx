@@ -95,10 +95,10 @@ export default function MenuExperience() {
     <div className="paper-texture min-h-dvh bg-ivory">
       {/* ── Header ─────────────────────────────────────────────────────────── */}
       <header className="sticky top-0 z-40 border-b border-ivory-border bg-ivory/95 shadow-soft backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:gap-5 sm:px-6">
+        <div className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6 lg:gap-6 lg:px-8 short-land:py-2">
           <a href="/" className="flex shrink-0 items-center gap-3" aria-label={restaurantName}>
-            <Logo variant="fishbone-black" className="h-10 w-14 object-contain sm:h-12 sm:w-20" />
-            <span className="hidden font-display text-xl font-semibold tracking-wide text-forest md:block lg:text-2xl">
+            <Logo variant="fishbone-black" className="h-11 w-16 object-contain sm:h-12 sm:w-20 lg:h-14 lg:w-24" />
+            <span className="hidden font-display text-xl font-semibold tracking-wide text-forest md:block lg:text-[26px]">
               {restaurantName}
             </span>
           </a>
@@ -112,7 +112,7 @@ export default function MenuExperience() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t(lang, "menu.search")}
-              className="w-full rounded-full border border-ivory-border bg-white py-2.5 ps-11 pe-4 text-sm text-ink shadow-soft outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
+              className="w-full min-h-12 rounded-full border border-ivory-border bg-white py-3 ps-11 pe-4 text-base text-ink shadow-soft outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
             />
           </div>
 
@@ -131,13 +131,13 @@ export default function MenuExperience() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t(lang, "menu.search")}
-              className="w-full rounded-full border border-ivory-border bg-white py-2.5 ps-11 pe-4 text-sm text-ink shadow-soft outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
+              className="w-full min-h-12 rounded-full border border-ivory-border bg-white py-3 ps-11 pe-4 text-base text-ink shadow-soft outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
             />
           </div>
         </div>
 
         {/* ── Category rail ────────────────────────────────────────────────── */}
-        <nav ref={railRef} className="no-scrollbar mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 pb-3 sm:px-6" aria-label={t(lang, "menu.title")}>
+        <nav ref={railRef} className="no-scrollbar touch-pan-x mx-auto flex max-w-[1440px] items-center gap-2.5 overflow-x-auto px-4 pb-3 sm:px-6 lg:px-8" aria-label={t(lang, "menu.title")}>
           {categories.map((cat) => {
             const active = !searching && cat.slug === activeCategory?.slug;
             const label = localizedName(cat.category_translations, lang) || cat.slug;
@@ -151,12 +151,12 @@ export default function MenuExperience() {
                 }}
                 className={
                   active
-                    ? "flex shrink-0 items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-ivory shadow-card transition-all"
-                    : "flex shrink-0 items-center gap-2 rounded-full border border-ivory-border bg-white px-5 py-2.5 text-sm font-medium text-forest transition-all hover:border-sage hover:bg-sage-mist/50"
+                    ? "flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-ivory shadow-card transition-all sm:px-6 lg:text-base"
+                    : "flex min-h-12 shrink-0 items-center gap-2 rounded-full border border-ivory-border bg-white px-5 py-3 text-sm font-medium text-forest transition-all hover:border-sage hover:bg-sage-mist/50 sm:px-6 lg:text-base"
                 }
               >
                 {label}
-                <span className={active ? "rounded-full bg-ivory/20 px-1.5 text-[11px] font-bold" : "rounded-full bg-ivory-warm px-1.5 text-[11px] font-bold text-sage"}>
+                <span className={active ? "rounded-full bg-ivory/20 px-2 text-[11px] font-bold lg:text-xs" : "rounded-full bg-ivory-warm px-2 text-[11px] font-bold text-sage lg:text-xs"}>
                   {cat.products?.length ?? 0}
                 </span>
               </button>
@@ -166,9 +166,9 @@ export default function MenuExperience() {
       </header>
 
       {/* ── Content ────────────────────────────────────────────────────────── */}
-      <main className="mx-auto w-full max-w-7xl px-4 pb-16 pt-8 sm:px-6">
+      <main className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-20 short-land:pt-5">
         {loading ? (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:gap-7 xl:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
               <div key={i} className="overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-ivory-border/60">
                 <div className="img-shimmer aspect-[4/3] w-full" />
@@ -187,7 +187,7 @@ export default function MenuExperience() {
             <button
               type="button"
               onClick={() => void load()}
-              className="rounded-full bg-forest px-8 py-3 font-semibold text-ivory shadow-card transition hover:bg-forest-deep"
+              className="min-h-[52px] rounded-full bg-forest px-8 py-3 font-semibold text-ivory shadow-card transition hover:bg-forest-deep"
             >
               {t(lang, "menu.back")}
             </button>
@@ -200,13 +200,13 @@ export default function MenuExperience() {
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="rounded-full bg-forest px-8 py-3 font-semibold text-ivory shadow-card transition hover:bg-forest-deep"
+                className="min-h-[52px] rounded-full bg-forest px-8 py-3 font-semibold text-ivory shadow-card transition hover:bg-forest-deep"
               >
                 {t(lang, "menu.back")}
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:gap-7 xl:grid-cols-4">
               <AnimatePresence mode="popLayout">
                 {searchResults.map(({ product }) => (
                   <motion.div key={product.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.3 }}>
@@ -218,17 +218,17 @@ export default function MenuExperience() {
           )
         ) : activeCategory ? (
           <>
-            <div className="mb-8 text-center">
-              <h1 className="hairline inline-block pb-4 font-display text-3xl font-semibold text-forest sm:text-4xl">
+            <div className="mb-8 text-center short-land:mb-5">
+              <h1 className="hairline inline-block pb-4 font-display text-3xl font-semibold text-forest sm:text-4xl lg:text-5xl short-land:text-4xl">
                 {localizedName(activeCategory.category_translations, lang)}
               </h1>
               {(() => {
                 const desc = activeCategory.category_translations.find((r) => r.language_code === lang)?.description
                   ?? activeCategory.category_translations.find((r) => r.language_code === "fr")?.description;
-                return desc ? <p className="mt-7 text-ink-muted">{desc}</p> : null;
+                return desc ? <p className="mt-6 text-base text-ink-muted lg:text-lg">{desc}</p> : null;
               })()}
             </div>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:gap-7 xl:grid-cols-4">
               <AnimatePresence mode="popLayout">
                 {(activeCategory.products ?? []).map((p) => (
                   <motion.div key={p.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.3 }}>
@@ -242,7 +242,7 @@ export default function MenuExperience() {
       </main>
 
       <footer className="border-t border-ivory-border bg-ivory-warm/60">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-6 py-10 text-center">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-3 px-6 py-10 text-center lg:py-8">
           <Logo variant="fishbone-black" className="h-10 w-16 opacity-70" />
           <p className="max-w-xl text-xs leading-relaxed text-ink-muted">{t(lang, "footer.aiNote")}</p>
           <p className="font-display text-sm font-medium text-forest">

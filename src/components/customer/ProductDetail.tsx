@@ -55,14 +55,14 @@ export default function ProductDetail({ product, lang, onClose }: Props) {
               type="button"
               onClick={onClose}
               aria-label={t(lang, "common.close")}
-              className="absolute end-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-ink/50 text-ivory backdrop-blur transition hover:bg-ink/70"
+              className="absolute end-4 top-4 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-ink/50 text-ivory backdrop-blur transition hover:bg-ink/70 lg:h-14 lg:w-14"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
                 <path d="M6 6l12 12M18 6L6 18" />
               </svg>
             </button>
 
-            <div className="grid overflow-y-auto md:grid-cols-2">
+            <div className="grid touch-pan-y overflow-y-auto md:grid-cols-2">
               <div className="relative">
                 <MenuImage path={product.image} slug={product.slug} alt={name} className="aspect-[4/3] w-full md:aspect-auto md:h-full md:min-h-[420px]" />
                 {product.image_source === "ai_generated" && (
@@ -72,19 +72,19 @@ export default function ProductDetail({ product, lang, onClose }: Props) {
                 )}
               </div>
 
-              <div className="flex flex-col gap-4 p-6 sm:p-8">
-                <h2 className="font-display text-3xl font-semibold leading-tight text-ink">{name}</h2>
+              <div className="flex flex-col gap-4 p-6 sm:p-8 lg:p-10">
+                <h2 className="font-display text-3xl font-semibold leading-tight text-ink lg:text-4xl">{name}</h2>
 
                 {description && (
                   <div>
-                    <h3 className="mb-1.5 text-xs font-bold uppercase tracking-[0.18em] text-sage">{t(lang, "product.description")}</h3>
+                    <h3 className="mb-1.5 text-xs font-bold uppercase tracking-[0.18em] text-sage lg:text-sm">{t(lang, "product.description")}</h3>
                     <p className="leading-relaxed text-ink-soft">{description}</p>
                   </div>
                 )}
 
                 {ingredients && (
                   <div>
-                    <h3 className="mb-1.5 text-xs font-bold uppercase tracking-[0.18em] text-sage">{t(lang, "product.ingredients")}</h3>
+                    <h3 className="mb-1.5 text-xs font-bold uppercase tracking-[0.18em] text-sage lg:text-sm">{t(lang, "product.ingredients")}</h3>
                     <p className="leading-relaxed text-ink-soft">{ingredients}</p>
                   </div>
                 )}
@@ -92,9 +92,9 @@ export default function ProductDetail({ product, lang, onClose }: Props) {
                 <div className="mt-auto border-t border-ivory-border pt-5">
                   {product.price !== null && product.price !== undefined ? (
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span className="text-3xl font-bold tracking-tight text-forest">
+                      <span className="text-3xl font-bold tracking-tight text-forest lg:text-4xl">
                         {formatPrice(product.price, product.price_unit, lang, { withUnit: false })}
-                        <span className="ms-2 text-base font-semibold text-sage">
+                        <span className="ms-2 text-base font-semibold text-sage lg:text-lg">
                           {t(lang, "common.currency")}
                           {product.price_unit === "DH/kg" && <span className="text-sm font-medium text-ink-muted"> /kg</span>}
                         </span>
@@ -105,7 +105,7 @@ export default function ProductDetail({ product, lang, onClose }: Props) {
                   <button
                     type="button"
                     onClick={onClose}
-                    className="mt-6 w-full rounded-full bg-forest py-4 text-base font-semibold text-ivory shadow-card transition hover:bg-forest-deep active:scale-[0.99]"
+                    className="mt-6 min-h-[56px] w-full rounded-full bg-forest py-4 text-base font-semibold text-ivory shadow-card transition hover:bg-forest-deep active:scale-[0.99] lg:text-lg"
                   >
                     {t(lang, "product.backToMenu")}
                   </button>

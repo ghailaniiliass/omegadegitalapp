@@ -47,6 +47,17 @@ const config: Config = {
         shimmer: "shimmer 1.6s linear infinite",
         "float-slow": "float-slow 7s ease-in-out infinite",
       },
+      screens: {
+        sm: "640px",
+        md: "768px",
+        lg: "1024px",
+        xl: "1280px",
+        "2xl": "1536px",
+        // Landscape tablets with short viewports (e.g. G-Table T13, 1280x800):
+        // compact vertical rhythm so screens fit the available height.
+        // Defined last so it wins over sm/lg/xl at equal specificity.
+        "short-land": { raw: "(min-width: 1024px) and (max-height: 900px)" },
+      },
     },
   },
   plugins: [],

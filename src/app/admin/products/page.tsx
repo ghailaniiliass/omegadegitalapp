@@ -123,7 +123,7 @@ export default function AdminProductsPage() {
   };
 
   const inputCls =
-    "rounded-full border border-ivory-border bg-white px-4 py-2.5 text-sm shadow-soft outline-none focus:border-sage focus:ring-2 focus:ring-sage/30";
+    "min-h-12 rounded-full border border-ivory-border bg-white px-4 py-3 text-base shadow-soft outline-none focus:border-sage focus:ring-2 focus:ring-sage/30";
 
   return (
     <div>
@@ -243,7 +243,7 @@ export default function AdminProductsPage() {
                     disabled={idx <= 0}
                     onClick={() => void move(p, -1)}
                     aria-label={ta(lang, "common.moveUp")}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-ivory-border bg-ivory text-forest transition hover:bg-ivory-warm disabled:opacity-30"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory-border bg-ivory text-forest transition hover:bg-ivory-warm disabled:opacity-30"
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
                   </button>
@@ -252,7 +252,7 @@ export default function AdminProductsPage() {
                     disabled={idx < 0 || idx >= catSorted.length - 1}
                     onClick={() => void move(p, 1)}
                     aria-label={ta(lang, "common.moveDown")}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-ivory-border bg-ivory text-forest transition hover:bg-ivory-warm disabled:opacity-30"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory-border bg-ivory text-forest transition hover:bg-ivory-warm disabled:opacity-30"
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14m6-6-6 6-6-6" /></svg>
                   </button>
@@ -260,7 +260,7 @@ export default function AdminProductsPage() {
                 <Toggle checked={p.is_available} onChange={(v) => void toggleAvailable(p, v)} label={ta(lang, "products.isAvailable")} />
                 <Link
                   href={`/admin/products/${p.id}`}
-                  className="rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-ivory transition hover:bg-forest-deep"
+                  className="min-h-11 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-ivory transition hover:bg-forest-deep"
                 >
                   {ta(lang, "common.edit")}
                 </Link>

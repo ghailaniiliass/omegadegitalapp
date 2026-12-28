@@ -73,8 +73,8 @@ export default function AdminLoginPage() {
 
         <div className="rounded-[2rem] bg-ivory p-8 shadow-luxury sm:p-10">
           <div className="flex flex-col items-center text-center">
-            <Logo variant="black" className="w-44" />
-            <h1 className="mt-6 font-display text-3xl font-semibold text-forest">{ta(lang, "login.title")}</h1>
+            <Logo variant="black" className="w-44 lg:w-52" />
+            <h1 className="mt-6 font-display text-3xl font-semibold text-forest lg:text-4xl">{ta(lang, "login.title")}</h1>
             <p className="mt-1 text-xs font-semibold uppercase tracking-[0.3em] text-sage">{ta(lang, "login.subtitle")}</p>
           </div>
 
@@ -92,7 +92,7 @@ export default function AdminLoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={ta(lang, "login.placeholderEmail")}
                 dir="ltr"
-                className="w-full rounded-2xl border border-ivory-border bg-white px-4 py-3 text-ink outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
+                className="min-h-[52px] w-full rounded-2xl border border-ivory-border bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
               />
             </div>
             <div>
@@ -106,7 +106,7 @@ export default function AdminLoginPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-2xl border border-ivory-border bg-white px-4 py-3 text-ink outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
+                className="min-h-[52px] w-full rounded-2xl border border-ivory-border bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
               />
             </div>
 
@@ -117,13 +117,13 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full rounded-full bg-forest py-3.5 font-display text-lg font-semibold text-ivory shadow-card transition hover:bg-forest-deep disabled:opacity-60"
+              className="min-h-[56px] w-full rounded-full bg-forest py-3.5 font-display text-lg font-semibold text-ivory shadow-card transition hover:bg-forest-deep disabled:opacity-60"
             >
               {busy ? ta(lang, "login.signingIn") : ta(lang, "login.submit")}
             </button>
           </form>
 
-          <Link href="/menu" className="mt-6 block text-center text-sm font-medium text-sage underline-offset-4 transition hover:text-forest hover:underline">
+          <Link href="/menu" className="mt-4 block py-3 text-center text-sm font-medium text-sage underline-offset-4 transition hover:text-forest hover:underline">
             {ta(lang, "login.backToMenu")}
           </Link>
         </div>

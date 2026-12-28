@@ -19,13 +19,13 @@ export default function Toggle({
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${
+      className={`relative inline-flex h-11 w-[68px] shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${
         checked ? "bg-forest" : "bg-sage-light"
       }`}
     >
       <span
-        className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
-          checked ? "translate-x-6 rtl:-translate-x-6" : "translate-x-1 rtl:-translate-x-1"
+        className={`inline-block h-8 w-8 transform rounded-full bg-white shadow transition-transform ${
+          checked ? "translate-x-[30px] rtl:-translate-x-[30px]" : "translate-x-1.5 rtl:-translate-x-1.5"
         }`}
       />
     </button>

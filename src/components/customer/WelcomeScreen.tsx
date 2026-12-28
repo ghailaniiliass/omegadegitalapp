@@ -45,7 +45,7 @@ export default function WelcomeScreen() {
   const description = settings[`description_${lang}`] || t(lang, "welcome.subtitle");
 
   return (
-    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-forest-darker via-forest-dark to-forest px-6 py-14">
+    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-forest-darker via-forest-dark to-forest px-6 py-10 sm:py-12 lg:py-14 short-land:py-6">
       {/* ambient decoration */}
       <div className="pointer-events-none absolute -top-32 start-1/4 h-96 w-96 rounded-full bg-sage/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 end-1/5 h-[28rem] w-[28rem] rounded-full bg-forest-mist/25 blur-3xl" />
@@ -76,26 +76,26 @@ export default function WelcomeScreen() {
           <Logo
             variant="ivory"
             storagePath={settings.logo_storage_path}
-            className="w-60 drop-shadow-[0_18px_40px_rgba(0,0,0,0.45)] sm:w-80"
+            className="w-60 drop-shadow-[0_18px_40px_rgba(0,0,0,0.45)] sm:w-72 lg:w-80 short-land:w-56"
           />
         </motion.div>
 
-        <motion.h1 variants={item} className="mt-10 font-display text-4xl font-medium leading-tight text-ivory sm:text-5xl">
+        <motion.h1 variants={item} className="mt-10 font-display text-4xl font-medium leading-tight text-ivory sm:text-5xl short-land:mt-5 short-land:text-4xl">
           {welcome}
         </motion.h1>
 
-        <motion.p variants={item} className="mt-4 text-xs font-semibold uppercase tracking-[0.35em] text-sage-light sm:text-sm">
+        <motion.p variants={item} className="mt-4 text-xs font-semibold uppercase tracking-[0.35em] text-sage-light sm:text-sm short-land:mt-2">
           {tagline}
         </motion.p>
 
-        <motion.div variants={item} className="mt-6 h-px w-24 bg-gradient-to-r from-transparent via-sage to-transparent" />
+        <motion.div variants={item} className="mt-6 h-px w-24 bg-gradient-to-r from-transparent via-sage to-transparent short-land:mt-3" />
 
-        <motion.p variants={item} className="mt-6 max-w-xl text-base leading-relaxed text-ivory/75 sm:text-lg">
+        <motion.p variants={item} className="mt-6 max-w-xl text-base leading-relaxed text-ivory/75 sm:text-lg lg:max-w-2xl short-land:mt-3">
           {description}
         </motion.p>
 
-        <motion.div variants={item} className="mt-12 flex flex-col items-center gap-5">
-          <p className="text-xs font-medium uppercase tracking-[0.25em] text-sage-light">{t(lang, "welcome.languages")}</p>
+        <motion.div variants={item} className="mt-12 flex flex-col items-center gap-5 short-land:mt-6">
+          <p className="text-xs font-medium uppercase tracking-[0.25em] text-sage-light lg:text-sm">{t(lang, "welcome.languages")}</p>
           <LanguageSelector value={lang} onChange={changeLang} variant="welcome" />
         </motion.div>
 
@@ -105,7 +105,7 @@ export default function WelcomeScreen() {
           onClick={() => router.push("/menu")}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          className="group mt-14 inline-flex items-center gap-3 rounded-full bg-ivory px-10 py-4 font-display text-lg font-semibold text-forest shadow-luxury transition-colors hover:bg-white"
+          className="group mt-14 inline-flex min-h-[56px] items-center gap-3 rounded-full bg-ivory px-10 py-4 font-display text-lg font-semibold text-forest shadow-luxury transition-colors hover:bg-white short-land:mt-7 lg:text-xl"
         >
           {t(lang, "welcome.cta")}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1">

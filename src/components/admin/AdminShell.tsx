@@ -76,8 +76,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               href={item.href}
               className={
                 isActive(item.href)
-                  ? "flex items-center gap-3 rounded-2xl bg-ivory px-4 py-3 font-semibold text-forest shadow-card"
-                  : "flex items-center gap-3 rounded-2xl px-4 py-3 text-ivory/80 transition hover:bg-white/5 hover:text-ivory"
+                  ? "flex min-h-12 items-center gap-3 rounded-2xl bg-ivory px-4 py-3 font-semibold text-forest shadow-card"
+                  : "flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 text-ivory/80 transition hover:bg-white/5 hover:text-ivory"
               }
             >
               {item.icon}
@@ -101,7 +101,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           <button
             type="button"
             onClick={() => void signOut()}
-            className="w-full rounded-full border border-white/20 py-2.5 text-sm font-semibold transition hover:bg-white/10"
+            className="min-h-12 w-full rounded-full border border-white/20 py-3 text-sm font-semibold transition hover:bg-white/10"
           >
             {ta(lang, "nav.logout")}
           </button>
@@ -120,7 +120,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 type="button"
                 onClick={() => void signOut()}
                 aria-label={ta(lang, "nav.logout")}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-ivory-border bg-white text-forest"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory-border bg-white text-forest"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -136,8 +136,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 href={item.href}
                 className={
                   isActive(item.href)
-                    ? "shrink-0 rounded-full bg-forest px-4 py-2 text-sm font-semibold text-ivory"
-                    : "shrink-0 rounded-full border border-ivory-border bg-white px-4 py-2 text-sm font-medium text-forest"
+                    ? "flex min-h-11 shrink-0 items-center rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-ivory"
+                    : "flex min-h-11 shrink-0 items-center rounded-full border border-ivory-border bg-white px-5 py-2.5 text-sm font-medium text-forest"
                 }
               >
                 {ta(lang, item.key)}
@@ -145,7 +145,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             ))}
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">{children}</main>
       </div>
     </div>
   );

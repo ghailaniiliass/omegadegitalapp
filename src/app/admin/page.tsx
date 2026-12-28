@@ -125,7 +125,7 @@ export default function AdminDashboardPage() {
                       <li key={p.id}>
                         <Link
                           href={`/admin/products/${p.id}`}
-                          className="block truncate rounded-xl px-3 py-2 text-sm font-medium ring-1 transition hover:brightness-95"
+                          className="block truncate rounded-xl px-4 py-3 text-sm font-medium ring-1 transition hover:brightness-95"
                           style={{}}
                         >
                           <span className={`rounded-xl px-3 py-2 ${sec.tone} block truncate`}>

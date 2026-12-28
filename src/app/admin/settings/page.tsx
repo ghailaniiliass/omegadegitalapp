@@ -10,7 +10,7 @@ import { fetchSettings, supabase } from "@/lib/supabase";
 import { LANGUAGES, LANGUAGE_META, type Language } from "@/lib/types";
 
 const inputCls =
-  "w-full rounded-2xl border border-ivory-border bg-white px-4 py-2.5 outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30";
+  "w-full min-h-[52px] rounded-2xl border border-ivory-border bg-white px-4 py-3 text-base outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30";
 
 export default function AdminSettingsPage() {
   const { lang } = useAdmin();
