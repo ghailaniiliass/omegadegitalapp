@@ -43,6 +43,12 @@ function scrollMenuToTop(main: HTMLElement | null) {
   root.style.scrollBehavior = previousBehaviour;
 }
 
+/** Hide-on-scroll navbar tuning (in px). */
+const NAV_SHADOW_SCROLL_Y = 50; // light shadow + translucent blurred bg beyond this
+const NAV_TOP_VISIBLE_Y = 12; // always visible this close to the top of the page
+const NAV_HIDE_AFTER_Y = 90; // don't hide until the user has scrolled a little
+const NAV_DIRECTION_DELTA = 8; // deliberate scroll movement needed to hide/show (anti-jitter)
+
 export default function MenuExperience() {
   const [lang, setLang] = useState<Language>("fr");
   const [categories, setCategories] = useState<Category[]>([]);
@@ -55,6 +61,13 @@ export default function MenuExperience() {
   const railRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
   const prevActiveSlugRef = useRef<string | null>(null);
+  // Hide-on-scroll navbar state.
+  const [navHidden, setNavHidden] = useState(false);
+  const [navScrolled, setNavScrolled] = useState(false);
+  const [searchFocused, setSearchFocused] = useState(false);
+  const navAnchorYRef = useRef(0);
+  const navLockRef = useRef(false);
+  const navReducedMotionRef = useRef(false);
 
   const load = useCallback(async () => {
     try {
@@ -93,6 +106,74 @@ export default function MenuExperience() {
     root.lang = lang === "ar" ? "ar" : lang;
     root.dir = dirFor(lang);
   }, [lang]);
+
+  // The navbar must never hide while something attached to it is in use:
+  // the search field is focused (mobile keyboard open) or the product
+  // sheet ("menu" overlay) is open. Releasing the lock re-anchors the
+  // direction tracker at the current position so the next scroll resumes
+  // from where the user actually is.
+  const navLocked = searchFocused || selected !== null;
+  useEffect(() => {
+    navLockRef.current = navLocked;
+    if (navLocked) {
+      setNavHidden(false);
+    } else if (typeof window !== "undefined") {
+      navAnchorYRef.current = window.scrollY;
+    }
+  }, [navLocked]);
+
+  // Hide-on-scroll-down / show-on-scroll-up navbar:
+  // - slides away with transform: translateY(-100%) when scrolling down,
+  //   slides back on scroll up, and is always visible at the top of the page;
+  // - past 50px of scroll the header gains its light shadow + translucent,
+  //   blurred background (see the header classes below);
+  // - direction changes must exceed NAV_DIRECTION_DELTA from the anchor so
+  //   tiny jitters never toggle it (no flicker), updates are rAF-throttled
+  //   with a passive listener, and the sticky header keeps its layout space
+  //   so the content never jumps;
+  // - prefers-reduced-motion: the navbar simply stays visible (and the
+  //   motion-reduce:transition-none class kills the transition).
+  useEffect(() => {
+    navReducedMotionRef.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    navAnchorYRef.current = window.scrollY;
+    let rafId = 0;
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      setNavScrolled((prev) => {
+        const next = y > NAV_SHADOW_SCROLL_Y;
+        return prev === next ? prev : next;
+      });
+      if (y <= NAV_TOP_VISIBLE_Y || navLockRef.current || navReducedMotionRef.current) {
+        setNavHidden((prev) => (prev ? false : prev));
+        navAnchorYRef.current = y;
+        return;
+      }
+      const anchor = navAnchorYRef.current;
+      if (y > anchor + NAV_DIRECTION_DELTA) {
+        if (y > NAV_HIDE_AFTER_Y) setNavHidden((prev) => (prev ? prev : true));
+        navAnchorYRef.current = y;
+      } else if (y < anchor - NAV_DIRECTION_DELTA) {
+        setNavHidden((prev) => (prev ? false : prev));
+        navAnchorYRef.current = y;
+      }
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      rafId = window.requestAnimationFrame(update);
+    };
+
+    update(); // sync with any browser-restored scroll position
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   // Category-change scroll reset: whenever the selected category actually
   // changes, the new category starts at the top of its product list. This
@@ -159,11 +240,17 @@ export default function MenuExperience() {
   }, [categories, query, lang, searching]);
 
   const restaurantName = settings.restaurant_name || "Omega 3 Cabo";
+  const showNav = !navHidden || navLocked;
 
   return (
     <div className="paper-texture min-h-dvh bg-ivory">
       {/* ── Header ─────────────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-40 border-b border-ivory-border bg-ivory/95 shadow-soft backdrop-blur">
+      <header
+        className={`sticky top-0 z-40 border-b border-ivory-border transition-[transform,box-shadow,background-color] duration-300 ease-in-out will-change-transform motion-reduce:transition-none ${
+          navScrolled ? "bg-ivory/85 shadow-soft backdrop-blur-md" : "bg-ivory shadow-none"
+        } ${showNav ? "" : "pointer-events-none"}`}
+        style={{ transform: showNav ? "translateY(0)" : "translateY(-100%)" }}
+      >
         <div className="mx-auto flex max-w-[1440px] 2xl:max-w-[1680px] items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6 lg:gap-6 lg:px-8 short-land:py-2">
           <a href="/" className="flex shrink-0 items-center gap-3" aria-label={restaurantName}>
             <Logo variant="fishbone-black" className="h-11 w-16 object-contain sm:h-12 sm:w-20 lg:h-14 lg:w-24" />
@@ -180,6 +267,8 @@ export default function MenuExperience() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setSearchFocused(false)}
               placeholder={t(lang, "menu.search")}
               className="w-full min-h-12 rounded-full border border-ivory-border bg-white py-3 ps-11 pe-4 text-base text-ink shadow-soft outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
             />
@@ -199,6 +288,8 @@ export default function MenuExperience() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setSearchFocused(false)}
               placeholder={t(lang, "menu.search")}
               className="w-full min-h-12 rounded-full border border-ivory-border bg-white py-3 ps-11 pe-4 text-base text-ink shadow-soft outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
             />
