@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-arabic: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8f7f2;
+  color: #171717;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[dir="rtl"] body,
+[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+[dir="rtl"] .font-display {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+/* Elegant thin scrollbars for category rails */
+.scrollbar-elegant {
+  scrollbar-width: thin;
+  scrollbar-color: #89998a transparent;
+}
+.scrollbar-elegant::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-elegant::-webkit-scrollbar-thumb {
+  background: #89998a;
+  border-radius: 999px;
+}
+.scrollbar-elegant::-webkit-scrollbar-track {
+  background: transparent;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle paper texture for ivory surfaces */
+.paper-texture {
+  background-image: radial-gradient(#34483d14 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Fine gold-ish hairline used under headings */
+.hairline {
+  position: relative;
+}
+.hairline::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -14px;
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #89998a, transparent);
+}
+
+/* Image shimmer while loading */
+.img-shimmer {
+  background: linear-gradient(110deg, #eae6d9 8%, #f8f7f2 18%, #eae6d9 33%);
+  background-size: 400px 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
