@@ -5,7 +5,7 @@ import { LANGUAGE_META, LANGUAGES, type Language } from "@/lib/types";
 interface Props {
   value: Language;
   onChange: (lang: Language) => void;
-  variant?: "welcome" | "bar" | "admin";
+  variant?: "welcome" | "bar" | "admin" | "flags";
 }
 
 export default function LanguageSelector({ value, onChange, variant = "bar" }: Props) {
@@ -54,6 +54,38 @@ export default function LanguageSelector({ value, onChange, variant = "bar" }: P
               }
             >
               {LANGUAGE_META[lang].short}
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
+
+  // Flag-only variant used by the customer menu header: the flag emoji is
+  // the only visible label; the full language name stays available to
+  // assistive tech via aria-label/title. Switching (incl. AR RTL) is the
+  // same onChange path as every other variant.
+  if (variant === "flags") {
+    return (
+      <div className="inline-flex items-center gap-1 rounded-full border border-ivory-border bg-white/80 p-1 shadow-soft backdrop-blur" role="tablist" aria-label="Language">
+        {LANGUAGES.map((lang) => {
+          const active = lang === value;
+          return (
+            <button
+              key={lang}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              aria-label={LANGUAGE_META[lang].label}
+              title={LANGUAGE_META[lang].label}
+              onClick={() => onChange(lang)}
+              className={
+                active
+                  ? "flex min-h-12 min-w-12 items-center justify-center rounded-full bg-forest px-3 py-2 text-2xl leading-none shadow-soft transition-colors"
+                  : "flex min-h-12 min-w-12 items-center justify-center rounded-full px-3 py-2 text-2xl leading-none transition-colors hover:bg-sage-mist"
+              }
+            >
+              <span aria-hidden="true">{LANGUAGE_META[lang].flag}</span>
             </button>
           );
         })}

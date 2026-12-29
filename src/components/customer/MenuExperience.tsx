@@ -54,7 +54,6 @@ export default function MenuExperience() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [settings, setSettings] = useState<Record<string, string | null>>({});
   const [activeSlug, setActiveSlug] = useState<string>("");
-  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -64,7 +63,6 @@ export default function MenuExperience() {
   // Hide-on-scroll navbar state.
   const [navHidden, setNavHidden] = useState(false);
   const [navScrolled, setNavScrolled] = useState(false);
-  const [searchFocused, setSearchFocused] = useState(false);
   const navAnchorYRef = useRef(0);
   const navLockRef = useRef(false);
   const navReducedMotionRef = useRef(false);
@@ -107,12 +105,10 @@ export default function MenuExperience() {
     root.dir = dirFor(lang);
   }, [lang]);
 
-  // The navbar must never hide while something attached to it is in use:
-  // the search field is focused (mobile keyboard open) or the product
-  // sheet ("menu" overlay) is open. Releasing the lock re-anchors the
-  // direction tracker at the current position so the next scroll resumes
-  // from where the user actually is.
-  const navLocked = searchFocused || selected !== null;
+  // The navbar must never hide while the product sheet ("menu" overlay)
+  // is open. Releasing the lock re-anchors the direction tracker at the
+  // current position so the next scroll resumes from where the user is.
+  const navLocked = selected !== null;
   useEffect(() => {
     navLockRef.current = navLocked;
     if (navLocked) {
@@ -207,37 +203,16 @@ export default function MenuExperience() {
     [categories, activeSlug],
   );
 
-  const searching = query.trim().length > 0;
-
-  // Switch category (or leave search via a category chip) and jump straight
-  // to the top. Tapping the already-active category while browsing it does
-  // not move the scroll. The layout effect above repeats the reset once the
-  // new category has rendered, guaranteeing the first product is shown
-  // regardless of the previous category's scroll position — on every
-  // device and screen size, since the window scroller is reset directly.
+  // Switch category and jump straight to the top. Tapping the already-
+  // active category while browsing it does not move the scroll. The layout
+  // effect above repeats the reset once the new category has rendered,
+  // guaranteeing the first product is shown regardless of the previous
+  // category's scroll position — on every device and screen size, since
+  // the window scroller is reset directly.
   const selectCategory = (slug: string) => {
-    const switchingView = slug !== activeSlug || searching;
+    if (slug !== activeSlug) scrollMenuToTop(mainRef.current);
     setActiveSlug(slug);
-    setQuery("");
-    if (switchingView) scrollMenuToTop(mainRef.current);
   };
-
-  const searchResults = useMemo(() => {
-    if (!searching) return [];
-    const q = query.trim().toLowerCase();
-    const out: Array<{ category: Category; product: Product }> = [];
-    for (const cat of categories) {
-      for (const p of cat.products ?? []) {
-        const names = [
-          localizedName(p.product_translations, lang),
-          localizedName(p.product_translations, "es"),
-          localizedName(p.product_translations, "fr"),
-        ];
-        if (names.some((n) => n.toLowerCase().includes(q))) out.push({ category: cat, product: p });
-      }
-    }
-    return out;
-  }, [categories, query, lang, searching]);
 
   const restaurantName = settings.restaurant_name || "Omega 3 Cabo";
   const showNav = !navHidden || navLocked;
@@ -259,61 +234,30 @@ export default function MenuExperience() {
             </span>
           </a>
 
-          <div className="relative mx-auto hidden w-full max-w-md sm:block">
-            <svg className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-sage" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setSearchFocused(false)}
-              placeholder={t(lang, "menu.search")}
-              className="w-full min-h-12 rounded-full border border-ivory-border bg-white py-3 ps-11 pe-4 text-base text-ink shadow-soft outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
-            />
-          </div>
-
-          <div className="ms-auto shrink-0 sm:ms-0">
-            <LanguageSelector value={lang} onChange={changeLang} variant="bar" />
-          </div>
-        </div>
-
-        <div className="px-4 pb-3 sm:hidden">
-          <div className="relative">
-            <svg className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-sage" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setSearchFocused(false)}
-              placeholder={t(lang, "menu.search")}
-              className="w-full min-h-12 rounded-full border border-ivory-border bg-white py-3 ps-11 pe-4 text-base text-ink shadow-soft outline-none transition focus:border-sage focus:ring-2 focus:ring-sage/30"
-            />
+          <div className="ms-auto shrink-0">
+            <LanguageSelector value={lang} onChange={changeLang} variant="flags" />
           </div>
         </div>
 
         {/* ── Category rail ────────────────────────────────────────────────── */}
         <nav ref={railRef} className="no-scrollbar touch-pan-x mx-auto flex max-w-[1440px] 2xl:max-w-[1680px] items-center gap-2.5 overflow-x-auto px-4 pb-3 sm:px-6 lg:px-8" aria-label={t(lang, "menu.title")}>
           {categories.map((cat) => {
-            const active = !searching && cat.slug === activeCategory?.slug;
+            const active = cat.slug === activeCategory?.slug;
             const label = localizedName(cat.category_translations, lang) || cat.slug;
             return (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => selectCategory(cat.slug)}
+                aria-current={active ? "true" : undefined}
                 className={
                   active
-                    ? "flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-ivory shadow-card transition-all sm:px-6 lg:text-base"
-                    : "flex min-h-12 shrink-0 items-center gap-2 rounded-full border border-ivory-border bg-white px-5 py-3 text-sm font-medium text-forest transition-all hover:border-sage hover:bg-sage-mist/50 sm:px-6 lg:text-base"
+                    ? "flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-white shadow-card ring-2 ring-inset ring-white/70 sm:px-6 lg:text-base"
+                    : "flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-forest px-5 py-3 text-sm font-medium text-white sm:px-6 lg:text-base"
                 }
               >
                 {label}
-                <span className={active ? "rounded-full bg-ivory/20 px-2 text-[11px] font-bold lg:text-xs" : "rounded-full bg-ivory-warm px-2 text-[11px] font-bold text-sage lg:text-xs"}>
+                <span className={active ? "rounded-full bg-white px-2 text-[11px] font-bold text-forest lg:text-xs" : "rounded-full bg-white/20 px-2 text-[11px] font-bold text-white lg:text-xs"}>
                   {cat.products?.length ?? 0}
                 </span>
               </button>
@@ -349,30 +293,6 @@ export default function MenuExperience() {
               {t(lang, "menu.back")}
             </button>
           </div>
-        ) : searching ? (
-          searchResults.length === 0 ? (
-            <div className="mx-auto flex max-w-md flex-col items-center gap-4 py-24 text-center">
-              <Logo variant="fishbone-black" className="h-16 w-24 opacity-60" />
-              <p className="font-display text-2xl text-forest">{t(lang, "menu.noResults")}</p>
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                className="min-h-[52px] rounded-full bg-forest px-8 py-3 font-semibold text-ivory shadow-card transition hover:bg-forest-deep"
-              >
-                {t(lang, "menu.back")}
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 md:grid-cols-3 lg:gap-7 xl:grid-cols-4 2xl:grid-cols-5">
-              <AnimatePresence mode="popLayout">
-                {searchResults.map(({ product }) => (
-                  <motion.div key={product.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.3 }}>
-                    <ProductCard product={product} lang={lang} onSelect={setSelected} />
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </div>
-          )
         ) : activeCategory ? (
           <>
             <div className="mb-8 text-center short-land:mb-5">
